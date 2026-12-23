@@ -1,5 +1,6 @@
 import React from 'react'
 import { useEffect, useState } from 'react';
+import authFetch from '../../authFetch';
 
 let currentUser;
 const getFromLocalStorage = () => {
@@ -13,7 +14,7 @@ const Account = () => {
     //const [user] = useAuthState(auth);
     useEffect(() => {
         if (currentUser) {
-            fetch(`http://localhost:5000/as?email=${currentUser.email}`)
+            authFetch(`http://localhost:5000/as`)
                 .then(res => res.json())
                 .then(data => setaccountInfo(data));
         }

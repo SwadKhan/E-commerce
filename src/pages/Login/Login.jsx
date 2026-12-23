@@ -45,13 +45,11 @@ const Login = () => {
 
 
     const onSubmit = async (data) => {
-        console.log(data);
         const firebaseUser = await signInWithEmailAndPassword(auth, data.email, data.password)
         console.log(firebaseUser.user.uid);
         const userModel = {
             userID: firebaseUser.user.uid,
             email: data.email,
-            password: data.password,
             name: data.name,
             location: data.location,
         }

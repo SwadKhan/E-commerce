@@ -4,11 +4,12 @@ import { useAuthState } from 'react-firebase-hooks/auth';
 import auth from '../firebase_init';
 
 import { toast } from 'react-toastify';
+import authFetch from '../authFetch';
 
 const updateAdmin = (user) => {
     // user.isAdmin = !user.isAdmin;
     // console.log(user);
-    fetch('http://localhost:5000/update', {
+    authFetch(`http://localhost:5000/update/${encodeURIComponent(user.email)}`, {
         method: 'PUT',
         headers: {
             'content-type': 'application/json'
@@ -44,11 +45,11 @@ const All_users = () => {
         // console.log(data);
 
 
-        fetch('http://localhost:5000/allusers')
+        authFetch('http://localhost:5000/allusers')
             .then(res => res.json())
             .then(data => {
 
-                setuser(data);
+                setuser(Array.isArray(data) ? data : []);
 
                 console.log(data);
 

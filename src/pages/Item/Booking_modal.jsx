@@ -4,6 +4,7 @@ import auth from '../../firebase_init';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import { toast } from 'react-toastify';
 import { getAuth, onAuthStateChanged } from "firebase/auth";
+import authFetch from '../../authFetch';
 let currentUser;
 const getFromLocalStorage = () => {
     currentUser = localStorage.getItem('currentUser');
@@ -41,7 +42,7 @@ const Booking_modal = ({ date, booked, setbooked }) => {
         }
         console.log(booking)
 
-        fetch('http://localhost:5000/booking', {
+        authFetch('http://localhost:5000/booking', {
             method: 'POST',
             headers: {
                 'content-type': 'application/json'

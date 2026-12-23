@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useAuthState } from 'react-firebase-hooks/auth';
 import auth from '../firebase_init';
+import authFetch from '../authFetch';
 
 
 let currentUser;
@@ -16,7 +17,7 @@ const Cart = () => {
     //const [user] = useAuthState(auth);
     useEffect(() => {
         if (currentUser) {
-            fetch(`http://localhost:5000/booking?customerEmail=${currentUser.email}`)
+            authFetch(`http://localhost:5000/booking`)
                 .then(res => res.json())
                 .then(data => setbook(data));
         }

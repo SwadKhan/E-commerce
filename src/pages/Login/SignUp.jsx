@@ -7,6 +7,7 @@ import Loading from '../../Shared/Loading';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCreateUserWithEmailAndPassword, useSignInWithGoogle, useUpdateProfile } from "react-firebase-hooks/auth";
 import { toast } from "react-toastify";
+import authFetch from '../../authFetch';
 
 const saveToLocalStorage = (response) => {
     localStorage.setItem("currentUser", JSON.stringify(response));
@@ -41,21 +42,19 @@ const SignUp = () => {
         console.log(guser);
     }
     const onSubmit = async (data) => {
-        console.log(data);
         try {
             const firebaseUser = await createUserWithEmailAndPassword(auth, data.email, data.password);
             console.log(firebaseUser.user.uid);
             const userModel = {
                 userID: firebaseUser.user.uid,
                 email: data.email,
-                password: data.password,
                 name: data.name,
                 location: data.location,
                 isAdmin: "false",
             }
             saveToLocalStorage(userModel);
             getFromLocalStorage();
-            fetch('http://localhost:5000/as', {
+            authFetch('http://localhost:5000/as', {
                 method: 'POST',
                 headers: {
                     'content-type': 'application/json'
